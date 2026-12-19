@@ -1,0 +1,37 @@
+[
+ {
+  "key": "mtow",
+  "label": "최대이륙중량",
+  "value": 50.63,
+  "unit": "kg",
+  "src": "DR-GEO-002"
+ },
+ {
+  "key": "hover",
+  "label": "호버 전기 전력",
+  "value": 15.1,
+  "unit": "kW",
+  "src": "DR-DES-005"
+ },
+ {
+  "key": "cruise",
+  "label": "순항 전기 전력 (28 m/s)",
+  "value": 3.59,
+  "unit": "kW",
+  "src": "DR-DES-005"
+ },
+ {
+  "key": "range",
+  "label": "항속 (호버 120 s 후)",
+  "value": 53.0,
+  "unit": "km",
+  "src": "DR-DES-005"
+ },
+ {
+  "key": "xwind",
+  "label": "호버 측풍 운용 한계",
+  "value": 4.0,
+  "unit": "m/s",
+  "src": "DR-DAT-003"
+ }
+]

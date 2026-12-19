@@ -1,0 +1,44 @@
+[
+ {
+  "id": "CR-001",
+  "title": "삭마 라이너 1D 솔버로 엔진 가정 1 검증",
+  "system": "엔진",
+  "pr": "#1",
+  "pr_url": "https://github.com/doroper98/drone_engine/pull/1",
+  "branch": "claude/project-thread-fbks9r",
+  "commits": 1,
+  "affects": 3,
+  "affects_list": "EN-ANA-001 EN-DAT-001 EN-DES-002",
+  "opened": "2026-12-19",
+  "status": "검토 대기",
+  "effect": "v0 탄화 깊이 식은 2~3배 보수적. 그러나 바깥면 150 C 기준 벽 두께는 v0 의 1.7~2.4배 필요"
+ },
+ {
+  "id": "CR-002",
+  "title": "드론 엔지니어링 설계 v1 (질량·구조·전원·재검증)",
+  "system": "드론",
+  "pr": "#2",
+  "pr_url": "https://github.com/doroper98/drone_engine/pull/2",
+  "branch": "claude/project-thread-f19w09",
+  "commits": 5,
+  "affects": 10,
+  "affects_list": "DR-DES-002 DR-DES-003 DR-DES-004 DR-DES-005 DR-GEO-001 DR-GEO-002 DR-GEO-003 DR-ANA-005 DR-DAT-003 DR-DAT-004",
+  "opened": "2026-12-19",
+  "status": "검토 대기",
+  "effect": "화물 10 kg 유지 시 MTOW 35 → 50.6 kg, 배터리 9 → 16.8 kg, 날개 1.0 → 1.45 m2"
+ },
+ {
+  "id": "CR-003",
+  "title": "형상관리 체계와 설계 대시보드 도입",
+  "system": "공통",
+  "pr": "이 PR",
+  "pr_url": "",
+  "branch": "claude/project-thread-if5xav",
+  "commits": 0,
+  "affects": 5,
+  "affects_list": "CM-CMS-001 CM-CMS-002 CM-CMS-003 CM-CMS-004 CM-CMS-005",
+  "opened": "2026-12-19",
+  "status": "검토 대기",
+  "effect": "레지스트리를 단일 출처로 두고 대시보드가 그것을 읽음"
+ }
+]

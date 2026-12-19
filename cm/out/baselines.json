@@ -1,0 +1,22 @@
+[
+ {
+  "id": "BL-0",
+  "name": "개념 기준선 (0차 사이징·시뮬레이터·엔진 0차 검토)",
+  "ref": "b8e182e",
+  "date": "2026-12-17",
+  "status": "동결 제안",
+  "includes": 9,
+  "includes_cr": "",
+  "note": "main 의 현재 상태. YK 승인 시 git 태그 bl-0 을 단다"
+ },
+ {
+  "id": "BL-1",
+  "name": "설계 v1 기준선 (MTOW 50.6 kg, 엔진 가정 1 검증, 형상관리 도입)",
+  "ref": "",
+  "date": "",
+  "status": "후보",
+  "includes": 0,
+  "includes_cr": "CR-001 CR-002 CR-003",
+  "note": "세 CR 이 머지되면 그 머지 커밋으로 동결 여부를 정한다"
+ }
+]

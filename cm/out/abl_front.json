@@ -1,0 +1,114 @@
+[
+ {
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "t_s": 30.0,
+  "solver_mm": 2.44,
+  "v0_mm": 5.34
+ },
+ {
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "t_s": 60.0,
+  "solver_mm": 4.21,
+  "v0_mm": 10.69
+ },
+ {
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "t_s": 120.0,
+  "solver_mm": 6.82,
+  "v0_mm": 21.38
+ },
+ {
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "t_s": 300.0,
+  "solver_mm": 12.23,
+  "v0_mm": 53.44
+ },
+ {
+  "case": "tj_nozzle",
+  "label": "A 터보제트 배기 노즐",
+  "t_s": 30.0,
+  "solver_mm": 0.0,
+  "v0_mm": 0.78
+ },
+ {
+  "case": "tj_nozzle",
+  "label": "A 터보제트 배기 노즐",
+  "t_s": 60.0,
+  "solver_mm": 0.25,
+  "v0_mm": 1.56
+ },
+ {
+  "case": "tj_nozzle",
+  "label": "A 터보제트 배기 노즐",
+  "t_s": 120.0,
+  "solver_mm": 1.26,
+  "v0_mm": 3.11
+ },
+ {
+  "case": "tj_nozzle",
+  "label": "A 터보제트 배기 노즐",
+  "t_s": 300.0,
+  "solver_mm": 3.71,
+  "v0_mm": 7.79
+ },
+ {
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "t_s": 30.0,
+  "solver_mm": 0.0,
+  "v0_mm": 1.23
+ },
+ {
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "t_s": 60.0,
+  "solver_mm": 0.88,
+  "v0_mm": 2.46
+ },
+ {
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "t_s": 120.0,
+  "solver_mm": 2.4,
+  "v0_mm": 4.93
+ },
+ {
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "t_s": 300.0,
+  "solver_mm": 5.89,
+  "v0_mm": 12.31
+ },
+ {
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "t_s": 30.0,
+  "solver_mm": 0.24,
+  "v0_mm": 1.39
+ },
+ {
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "t_s": 60.0,
+  "solver_mm": 1.26,
+  "v0_mm": 2.79
+ },
+ {
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "t_s": 120.0,
+  "solver_mm": 3.05,
+  "v0_mm": 5.58
+ },
+ {
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "t_s": 300.0,
+  "solver_mm": 7.07,
+  "v0_mm": 13.94
+ }
+]

@@ -1,0 +1,254 @@
+[
+ {
+  "variant": "기준",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 6.82,
+  "Ts_max_K": 1767.0
+ },
+ {
+  "variant": "기준",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 2.4,
+  "Ts_max_K": 1077.0
+ },
+ {
+  "variant": "기준",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 3.05,
+  "Ts_max_K": 1157.0
+ },
+ {
+  "variant": "열분해 흡열 0.3 MJ/kg-가스",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 7.11,
+  "Ts_max_K": 1773.0
+ },
+ {
+  "variant": "열분해 흡열 0.3 MJ/kg-가스",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 2.57,
+  "Ts_max_K": 1084.0
+ },
+ {
+  "variant": "열분해 흡열 0.3 MJ/kg-가스",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 3.25,
+  "Ts_max_K": 1166.0
+ },
+ {
+  "variant": "열분해 흡열 3.0 MJ/kg-가스",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 6.15,
+  "Ts_max_K": 1751.0
+ },
+ {
+  "variant": "열분해 흡열 3.0 MJ/kg-가스",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 2.04,
+  "Ts_max_K": 1058.0
+ },
+ {
+  "variant": "열분해 흡열 3.0 MJ/kg-가스",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 2.59,
+  "Ts_max_K": 1132.0
+ },
+ {
+  "variant": "v0 와 같은 흡열 (6.3 MJ/kg-가스)",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 5.34,
+  "Ts_max_K": 1727.0
+ },
+ {
+  "variant": "v0 와 같은 흡열 (6.3 MJ/kg-가스)",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 1.63,
+  "Ts_max_K": 1032.0
+ },
+ {
+  "variant": "v0 와 같은 흡열 (6.3 MJ/kg-가스)",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 2.08,
+  "Ts_max_K": 1099.0
+ },
+ {
+  "variant": "탄화층 k 0.5",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 5.2,
+  "Ts_max_K": 1819.0
+ },
+ {
+  "variant": "탄화층 k 0.5",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 1.99,
+  "Ts_max_K": 1107.0
+ },
+ {
+  "variant": "탄화층 k 0.5",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 2.51,
+  "Ts_max_K": 1203.0
+ },
+ {
+  "variant": "탄화층 k 1.5",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 8.51,
+  "Ts_max_K": 1709.0
+ },
+ {
+  "variant": "탄화층 k 1.5",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 2.78,
+  "Ts_max_K": 1049.0
+ },
+ {
+  "variant": "탄화층 k 1.5",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 3.53,
+  "Ts_max_K": 1114.0
+ },
+ {
+  "variant": "원재료 k 0.35",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 6.98,
+  "Ts_max_K": 1774.0
+ },
+ {
+  "variant": "원재료 k 0.35",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 2.67,
+  "Ts_max_K": 1093.0
+ },
+ {
+  "variant": "원재료 k 0.35",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 3.33,
+  "Ts_max_K": 1175.0
+ },
+ {
+  "variant": "TGA 피크 450 C",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 8.02,
+  "Ts_max_K": 1757.0
+ },
+ {
+  "variant": "TGA 피크 450 C",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 3.9,
+  "Ts_max_K": 1062.0
+ },
+ {
+  "variant": "TGA 피크 450 C",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 4.44,
+  "Ts_max_K": 1138.0
+ },
+ {
+  "variant": "TGA 피크 650 C",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 5.69,
+  "Ts_max_K": 1776.0
+ },
+ {
+  "variant": "TGA 피크 650 C",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 1.04,
+  "Ts_max_K": 1094.0
+ },
+ {
+  "variant": "TGA 피크 650 C",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 1.75,
+  "Ts_max_K": 1176.0
+ },
+ {
+  "variant": "blowing 효과 끔",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 6.87,
+  "Ts_max_K": 1772.0
+ },
+ {
+  "variant": "blowing 효과 끔",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 2.45,
+  "Ts_max_K": 1081.0
+ },
+ {
+  "variant": "blowing 효과 끔",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 3.14,
+  "Ts_max_K": 1166.0
+ },
+ {
+  "variant": "가스 cp 1500",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 6.99,
+  "Ts_max_K": 1779.0
+ },
+ {
+  "variant": "가스 cp 1500",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 2.45,
+  "Ts_max_K": 1081.0
+ },
+ {
+  "variant": "가스 cp 1500",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 3.12,
+  "Ts_max_K": 1164.0
+ },
+ {
+  "variant": "가스 cp 4000",
+  "case": "tj_comb",
+  "label": "A 터보제트 연소기 라이너",
+  "front_mm": 6.6,
+  "Ts_max_K": 1750.0
+ },
+ {
+  "variant": "가스 cp 4000",
+  "case": "emj_comb",
+  "label": "B 모터제트 연소기",
+  "front_mm": 2.35,
+  "Ts_max_K": 1072.0
+ },
+ {
+  "variant": "가스 cp 4000",
+  "case": "pulsejet",
+  "label": "C 펄스제트 관 벽",
+  "front_mm": 2.95,
+  "Ts_max_K": 1147.0
+ }
+]
