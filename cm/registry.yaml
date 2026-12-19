@@ -354,7 +354,7 @@ change_requests:
   - id: CR-003
     title: 형상관리 체계와 설계 대시보드 도입
     system: 공통
-    pr: null
+    pr: 3
     branch: claude/project-thread-if5xav
     commits: []
     opened: 2026-12-19
