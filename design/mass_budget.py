@@ -25,7 +25,7 @@ G = 9.81
 
 # ----------------------------------------------------------------- 기준값
 M_PAYLOAD = 10.0
-M_BATT = 9.0               # 4단계(powertrain)에서 셀 구성으로 바꾼다
+M_BATT = 12.6              # 4단계 결과: P45B 24S6P (144셀 10.1 kg / 셀 비율 0.80). 초안은 9.0 kg
 MTOW_REF = 35.0            # 시뮬 P_max 13 kW 가 대응하는 질량
 P_SHAFT_PK_REF = 13000.0   # sizing 피크 축동력 (T/W 1.3)
 Q_PK_REF = 38.0            # 피크 토크 N·m (팁 90 m/s 설계점, sizing 2절)
@@ -39,7 +39,7 @@ AD_DUCTWORK = 0.8    # 내부 덕트 (얇은 CFRP/아라미드)
 AD_LOUVER_TOP = 1.2
 AD_LOUVER_BOT = 2.0  # 하부 슬레이트는 제트 전량과 편향 하중을 받는다
 
-M_GEAR = 1.80             # 3단계 structures.py 결과 (GFRP 판 스프링 4개 + 스키드·금구)
+M_GEAR_REF = (1.56, 40.4) # 3단계 structures.py 결과: 판 스프링 4개 1.56 kg @ MTOW 40.4 kg. 착지 에너지 ∝ 질량으로 비례
 MOTOR_NM_PER_KG = 12.0   # 직결 아웃러너 토크 밀도. T-motor U15XXL: 61.7 N·m / 5.13 kg = 12.0 (사양표)
 ESC_KW_PER_KG = 21.0     # 피크 전력 기준, 방열판 포함 (B)
 
@@ -163,7 +163,7 @@ def build(mtow):
         "%.1f m2 x %.1f" % (A_shell, AD_SHELL), "C")
     add("꼬리날개 (수평 0.12 + 수직 0.08 m2)", "구조", AD_TAIL * (g.S_HT + g.S_VT) + 0.10, (g.X_TAIL_AC, 0, -0.10),
         ("box", 0.25, 0.70, 0.30), "+ 서보 0.10", "B")
-    add("착륙장치 (판 스프링 4 + 스키드)", "구조", M_GEAR, (-0.05, 0, g.Z_GROUND - 0.03),
+    add("착륙장치 (판 스프링 4 + 스키드)", "구조", 0.25 + M_GEAR_REF[0] * mtow / M_GEAR_REF[1], (-0.05, 0, g.Z_GROUND - 0.03),
         ("box", 0.95, 2 * g.GEAR_Y, 0.06), "3단계 판 스프링 설계 (초안 0.90)", "B")
 
     # --- 항전·배선

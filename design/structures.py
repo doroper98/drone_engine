@@ -110,7 +110,7 @@ def main():
     k_gear = 4 * F_leg / lb["stroke"]
     defl_static = W / k_gear
     m_gear_new = m_legs + 0.25
-    notes.append("착륙장치: 다리 4개 %.2f kg + 스키드·금구 0.25 kg = %.2f kg (2단계 초안 0.90 kg, mass_budget.M_GEAR에 반영). 정적 처짐 %.1f mm (시뮬 가정 20 mm)."
+    notes.append("착륙장치: 다리 4개 %.2f kg + 스키드·금구 0.25 kg = %.2f kg (2단계 초안 0.90 kg, mass_budget.M_GEAR_REF로 질량 비례 반영). 정적 처짐 %.1f mm (시뮬 가정 20 mm)."
                  % (m_legs, m_gear_new, defl_static * 1e3, ))
     notes.append("착륙장치 질량은 제한 강하속도가 정한다. 1.5 → 1.0 m/s로 낮추면 n = %.2f, 다리 질량 %.2f → %.2f kg. 자동 착륙 정밀도가 확인되면 낮출 수 있다."
                  % (n_10, m_legs, m_legs_10))
@@ -261,7 +261,7 @@ def main():
     # ============================================================ 문서
     Lr = []
     Lr.append("# 프레임·덕트 구조 설계와 응력 검토 (3단계)\n")
-    Lr.append("`python design/structures.py` 가 생성한 문서다. 질량은 2단계 결과(MTOW %.1f kg)를 쓴다.\n" % mtow)
+    Lr.append("`python design/structures.py` 가 생성한 문서다. 질량은 2단계 모델에 4단계 배터리(24S6P)를 넣은 최종값(MTOW %.1f kg)을 쓴다.\n" % mtow)
     worst = min(C.rows, key=lambda r: r[5])
     Lr.append("## 결론\n")
     Lr.append("- 검토한 %d개 부위 모두 극한하중에서 여유(MS)가 0 이상이다. 가장 작은 곳은 %s(MS %.2f)다." % (
