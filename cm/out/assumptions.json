@@ -1,0 +1,110 @@
+[
+ {
+  "id": "A-D01",
+  "system": "드론",
+  "item": "최대이륙중량",
+  "assumed": "35 kg",
+  "result": "50.6 kg (화물 10 kg 유지)",
+  "verdict": "반증",
+  "by": "DR-DES-003"
+ },
+ {
+  "id": "A-D02",
+  "system": "드론",
+  "item": "관성 Ixx / Iyy / Izz",
+  "assumed": "3.0 / 3.5 / 6.0 kg·m2",
+  "result": "9.7 / 3.2 / 11.8 kg·m2",
+  "verdict": "수정",
+  "by": "DR-DES-003"
+ },
+ {
+  "id": "A-D03",
+  "system": "드론",
+  "item": "상면 흡입 작용점 높이 (CG 위)",
+  "assumed": "0.15 m",
+  "result": "1차 배치 0.29 m 발산 → 0.19 m 로 재배치",
+  "verdict": "수정",
+  "by": "DR-ANA-005"
+ },
+ {
+  "id": "A-D04",
+  "system": "드론",
+  "item": "날개 내부 덕트 단면",
+  "assumed": "0.020 m2",
+  "result": "날개 박스 0.0094 m2 뿐 → 날개 아래 관로, CD0 +0.004",
+  "verdict": "반증",
+  "by": "DR-DES-004"
+ },
+ {
+  "id": "A-D05",
+  "system": "드론",
+  "item": "배터리 팩",
+  "assumed": "9 kg, 200 Wh/kg",
+  "result": "16.8 kg, 185 Wh/kg (24S8P, 착륙 직전 출력 조건)",
+  "verdict": "반증",
+  "by": "DR-DES-005"
+ },
+ {
+  "id": "A-D06",
+  "system": "드론",
+  "item": "착륙장치 정적 처짐",
+  "assumed": "20 mm",
+  "result": "판 스프링 설계 21 mm",
+  "verdict": "확인",
+  "by": "DR-DES-004"
+ },
+ {
+  "id": "A-D07",
+  "system": "드론",
+  "item": "날개 면적",
+  "assumed": "1.0 m2",
+  "result": "1.45 m2 (실속 20 m/s 유지)",
+  "verdict": "수정",
+  "by": "DR-ANA-005"
+ },
+ {
+  "id": "A-E01",
+  "system": "엔진",
+  "item": "가정 1 · 삭마재 유효 흡열 (탄화 깊이 식)",
+  "assumed": "1.8 MJ/kg, 일정 속도",
+  "result": "깊이는 2~3배 보수적. 두께 기준(탄화 + 2 mm)은 바깥면 470~530 C 로 부족",
+  "verdict": "부분 확인",
+  "by": "EN-ANA-001"
+ },
+ {
+  "id": "A-E02",
+  "system": "엔진",
+  "item": "가정 2 · 원판 응력계수 K 와 시편 강도 적용",
+  "assumed": "K = 0.5, 사출 시편 강도",
+  "result": "회전 원판 응력 솔버 미착수",
+  "verdict": "미검증",
+  "by": ""
+ },
+ {
+  "id": "A-E03",
+  "system": "엔진",
+  "item": "가정 3 · 펄스제트 크기와 내부 열전달계수",
+  "assumed": "추력/단면적 20 kPa",
+  "result": "미착수",
+  "verdict": "미검증",
+  "by": ""
+ },
+ {
+  "id": "A-E04",
+  "system": "엔진",
+  "item": "가정 4 · 부품 질량 배분, 모터·배터리 비출력",
+  "assumed": "4 kW/kg, 3 kW/kg·150 Wh/kg",
+  "result": "미착수",
+  "verdict": "미검증",
+  "by": ""
+ },
+ {
+  "id": "A-E05",
+  "system": "엔진",
+  "item": "솔버 입력 · 탄화층 열전도도와 열분해 온도",
+  "assumed": "탄화층 k 0.90 W/mK, TGA 피크 550 C",
+  "result": "깊이 민감도 ±25 %, -40~+60 %. 재료 시험값 필요",
+  "verdict": "미검증",
+  "by": "EN-ANA-001"
+ }
+]

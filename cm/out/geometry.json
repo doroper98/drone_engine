@@ -1,0 +1,140 @@
+[
+ {
+  "key": "FAN_D",
+  "label": "팬 지름",
+  "value": 0.6,
+  "unit": "m"
+ },
+ {
+  "key": "DUCT_ID",
+  "label": "덕트 내경",
+  "value": 0.606,
+  "unit": "m"
+ },
+ {
+  "key": "DUCT_OD",
+  "label": "덕트 외경 (립 포함)",
+  "value": 0.716,
+  "unit": "m"
+ },
+ {
+  "key": "DUCT_Z_TOP",
+  "label": "덕트 상면 z",
+  "value": -0.15,
+  "unit": "m"
+ },
+ {
+  "key": "DUCT_Z_EXIT",
+  "label": "덕트 출구 z",
+  "value": 0.15,
+  "unit": "m"
+ },
+ {
+  "key": "DUCT_H",
+  "label": "덕트 높이",
+  "value": 0.3,
+  "unit": "m"
+ },
+ {
+  "key": "X_CG_TARGET",
+  "label": "CG 목표 x",
+  "value": -0.08,
+  "unit": "m"
+ },
+ {
+  "key": "X_NOSE",
+  "label": "기수 x",
+  "value": 0.72,
+  "unit": "m"
+ },
+ {
+  "key": "X_TAIL_NOZZLE",
+  "label": "후미 노즐 x",
+  "value": -1.08,
+  "unit": "m"
+ },
+ {
+  "key": "BODY_W",
+  "label": "동체 최대 폭",
+  "value": 1.0,
+  "unit": "m"
+ },
+ {
+  "key": "BODY_H",
+  "label": "동체 높이",
+  "value": 0.42,
+  "unit": "m"
+ },
+ {
+  "key": "BAY_Y",
+  "label": "화물칸 y",
+  "value": 0.42,
+  "unit": "m"
+ },
+ {
+  "key": "BAY_Z",
+  "label": "화물칸 z",
+  "value": -0.05,
+  "unit": "m"
+ },
+ {
+  "key": "Z_BATT",
+  "label": "배터리 z",
+  "value": 0.11,
+  "unit": "m"
+ },
+ {
+  "key": "S_WING",
+  "label": "날개 면적",
+  "value": 1.4466,
+  "unit": "m2"
+ },
+ {
+  "key": "B_WING",
+  "label": "날개 스팬",
+  "value": 3.3677,
+  "unit": "m"
+ },
+ {
+  "key": "C_WING",
+  "label": "평균 시위",
+  "value": 0.4296,
+  "unit": "m"
+ },
+ {
+  "key": "Z_WING",
+  "label": "날개 면 z",
+  "value": -0.08,
+  "unit": "m"
+ },
+ {
+  "key": "Y_WING_ROOT",
+  "label": "날개 노출 시작 y",
+  "value": 0.5,
+  "unit": "m"
+ },
+ {
+  "key": "X_TAIL_AC",
+  "label": "꼬리날개 공력중심 x",
+  "value": -1.0,
+  "unit": "m"
+ },
+ {
+  "key": "Z_GROUND",
+  "label": "지면 z (착지)",
+  "value": 0.35,
+  "unit": "m"
+ },
+ {
+  "key": "GEAR_Y",
+  "label": "스키드 반폭",
+  "value": 0.4,
+  "unit": "m"
+ },
+ {
+  "key": "X_WING_AC",
+  "label": "날개 1/4 시위점 x",
+  "value": -0.1429,
+  "unit": "m"
+ }
+]

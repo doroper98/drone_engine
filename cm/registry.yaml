@@ -1,0 +1,500 @@
+# 형상관리 레지스트리 (단일 출처)
+#
+# 이 파일이 구성 항목·베이스라인·변경 요청·작업·가정 검증 현황의 유일한 원본이다.
+# 대시보드와 보고는 이 파일을 cm/build.py 로 읽어 만든다. 규칙은 cm/README.md.
+#
+# ref    : 그 항목을 확정한 커밋. "self" 는 이 레지스트리와 같은 커밋(작업 트리)을 뜻한다.
+# branch : 그 커밋이 올라 있는 원격 브랜치. build.py 가 브랜치 끝과 ref 를 비교해 미등록 변경을 찾는다.
+
+project:
+  name: 단일 리프트팬 드론 · 소형 플라스틱 제트엔진 연구
+  repo: doroper98/drone_engine
+  rules: CM-1
+  owner: YK
+
+# 분류 코드: DES 설계 · ANA 해석 · DAT 데이터 · GEO 형상 · CMS 형상관리
+# 시스템 코드: DR 드론 · EN 엔진 · CM 공통
+# 상태: 베이스라인 / 승인 대기 / 작업 중 / 폐기
+# 검증 수준: 시험 검증 / 교차 검증 / 자체 점검 / 미검증 / 해당 없음
+configuration_items:
+  # ---------------------------------------------------------------- BL-0 (main)
+  - id: DR-DES-001
+    name: 0차 사이징
+    system: 드론
+    category: 설계
+    version: v0
+    paths: [sizing_v0.py]
+    ref: b8e182e
+    branch: main
+    status: 베이스라인
+    verification: 교차 검증
+    note: 운동량 이론 + 집중 손실계수. 시뮬레이터 트림(check_model.py)과 대조함
+  - id: DR-ANA-001
+    name: 6자유도 비행 시뮬레이터
+    system: 드론
+    category: 해석
+    version: v0
+    paths: [sim]
+    ref: b8e182e
+    branch: main
+    status: 베이스라인
+    verification: 자체 점검
+    note: 공력·추진·제어기·동역학. 비행시험 대조 없음
+  - id: DR-ANA-002
+    name: 임무 시뮬레이션 실행기
+    system: 드론
+    category: 해석
+    version: v0
+    paths: [run_mission.py]
+    ref: b8e182e
+    branch: main
+    status: 베이스라인
+    verification: 자체 점검
+  - id: DR-ANA-003
+    name: 호버 바람 한계 실행기
+    system: 드론
+    category: 해석
+    version: v0
+    paths: [run_envelope.py]
+    ref: b8e182e
+    branch: main
+    status: 베이스라인
+    verification: 자체 점검
+  - id: DR-ANA-004
+    name: 트림점 정적 점검
+    system: 드론
+    category: 해석
+    version: v0
+    paths: [check_model.py]
+    ref: b8e182e
+    branch: main
+    status: 베이스라인
+    verification: 자체 점검
+  - id: DR-DAT-001
+    name: v0 임무 시계열 (무풍·정풍·측풍 돌풍)
+    system: 드론
+    category: 데이터
+    version: v0
+    paths: [results/calm.csv, results/headwind.csv, results/crosswind_gust.csv,
+            results/calm.png, results/headwind.png, results/crosswind_gust.png]
+    ref: b8e182e
+    branch: main
+    status: 베이스라인
+    verification: 해당 없음
+  - id: DR-DAT-002
+    name: v0 호버 바람 한계표
+    system: 드론
+    category: 데이터
+    version: v0
+    paths: [results/envelope.csv]
+    ref: b8e182e
+    branch: main
+    status: 베이스라인
+    verification: 해당 없음
+  - id: EN-DES-001
+    name: 플라스틱 제트엔진 0차 검토
+    system: 엔진
+    category: 설계
+    version: v0
+    paths: [plastic_jet/plastic_jet_v0.py]
+    ref: b8e182e
+    branch: main
+    status: 베이스라인
+    verification: 미검증
+    note: 가정 1~5 대부분 문헌·가정값. 가정 1만 CR-001 에서 검증
+  - id: EN-DES-002
+    name: 엔진 검토 메모 (findings)
+    system: 엔진
+    category: 설계
+    version: v0
+    paths: [plastic_jet/findings.md]
+    ref: b8e182e
+    branch: main
+    status: 베이스라인
+    verification: 해당 없음
+    pending: {cr: CR-001, version: v0.1, ref: dcc2406}
+
+  # ---------------------------------------------------------------- CR-001 (PR #1)
+  - id: EN-ANA-001
+    name: 삭마 라이너 1D 열전도·열분해 솔버
+    system: 엔진
+    category: 해석
+    version: v1
+    paths: [plastic_jet/ablation_1d.py]
+    ref: dcc2406
+    branch: claude/project-thread-fbks9r
+    status: 승인 대기
+    cr: CR-001
+    verification: 자체 점검
+    note: 열분해를 끈 경우 해석해와 60 s 에서 8 K 이내, 격자 절반에서 탄화 깊이 0.3 % 차이
+  - id: EN-DAT-001
+    name: 삭마 해석 결과 (탄화 전선·두께·민감도)
+    system: 엔진
+    category: 데이터
+    version: v1
+    paths: [plastic_jet/results_ablation/char_front.csv, plastic_jet/results_ablation/v0_thickness.csv,
+            plastic_jet/results_ablation/thickness_required.csv, plastic_jet/results_ablation/sensitivity.csv,
+            plastic_jet/results_ablation/char_front.png]
+    ref: dcc2406
+    branch: claude/project-thread-fbks9r
+    status: 승인 대기
+    cr: CR-001
+    verification: 해당 없음
+
+  # ---------------------------------------------------------------- CR-002 (PR #2)
+  - id: DR-DES-002
+    name: 설계 가정값 정리 (신뢰 등급 A/B/C)
+    system: 드론
+    category: 설계
+    version: v1
+    paths: [design/assumptions.md, design/README.md]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 해당 없음
+  - id: DR-DES-003
+    name: 질량 분해·CG·관성
+    system: 드론
+    category: 설계
+    version: v1
+    paths: [design/mass_budget.py, design/mass_budget.md]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 자체 점검
+  - id: DR-DES-004
+    name: 프레임·덕트 구조와 응력 검토
+    system: 드론
+    category: 설계
+    version: v1
+    paths: [design/structures.py, design/structures.md]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 자체 점검
+    note: 보·링 이론 수준. 팬 깃·허브·링 프레임은 FEA와 회전 시험 필요
+  - id: DR-DES-005
+    name: 전원·추진 계통 (24S8P 팩, 모터, ESC)
+    system: 드론
+    category: 설계
+    version: v1
+    paths: [design/powertrain.py, design/powertrain.md]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 자체 점검
+    note: 셀 방전 곡선 미확인 (개방전압 가정)
+  - id: DR-GEO-001
+    name: 기체 배치 기준값 (덕트·날개·화물칸·착륙장치 좌표)
+    system: 드론
+    category: 형상
+    version: v1
+    paths: [design/geometry.py]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 교차 검증
+    note: 배치 1차(덕트 0.40 m)는 감속 천이 발산으로 폐기, 현재 덕트 0.30 m
+  - id: DR-GEO-002
+    name: 부품 배치·질량 목록 (30개 부품 좌표)
+    system: 드론
+    category: 형상
+    version: v1
+    paths: [design/out/mass_items.csv]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 자체 점검
+  - id: DR-GEO-003
+    name: 시뮬레이터용 기체 정의 (vehicle_v1)
+    system: 드론
+    category: 형상
+    version: v1
+    paths: [design/vehicle_v1.py]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 교차 검증
+  - id: DR-ANA-005
+    name: 설계 v1 시뮬레이터 재검증
+    system: 드론
+    category: 해석
+    version: v1
+    paths: [design/revalidate.py, design/revalidation.md]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 자체 점검
+  - id: DR-DAT-003
+    name: v1 임무·바람 한계 결과
+    system: 드론
+    category: 데이터
+    version: v1
+    paths: [results/design_v1/missions.csv, results/design_v1/envelope.csv]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 해당 없음
+  - id: DR-DAT-004
+    name: 폐기된 배치 1차 재검증 기록
+    system: 드론
+    category: 데이터
+    version: v1
+    paths: [design/out/envelope_layout0.csv, design/out/revalidation_layout0.md]
+    ref: c04eb2b
+    branch: claude/project-thread-f19w09
+    status: 승인 대기
+    cr: CR-002
+    verification: 해당 없음
+    note: 설계 반복 근거로 보존
+
+  # ---------------------------------------------------------------- CR-003 (이 PR)
+  - id: CM-CMS-001
+    name: 형상관리 레지스트리
+    system: 공통
+    category: 형상관리
+    version: v1
+    paths: [cm/registry.yaml]
+    ref: self
+    branch: claude/project-thread-if5xav
+    status: 승인 대기
+    cr: CR-003
+    verification: 해당 없음
+  - id: CM-CMS-002
+    name: 형상관리 규칙 (CM-1)
+    system: 공통
+    category: 형상관리
+    version: v1
+    paths: [cm/README.md]
+    ref: self
+    branch: claude/project-thread-if5xav
+    status: 승인 대기
+    cr: CR-003
+    verification: 해당 없음
+  - id: CM-CMS-003
+    name: 대시보드 데이터 생성·점검 스크립트
+    system: 공통
+    category: 형상관리
+    version: v1
+    paths: [cm/build.py]
+    ref: self
+    branch: claude/project-thread-if5xav
+    status: 승인 대기
+    cr: CR-003
+    verification: 자체 점검
+  - id: CM-CMS-004
+    name: 설계 대시보드 페이지 원본과 게시 정보
+    system: 공통
+    category: 형상관리
+    version: v1
+    paths: [cm/dashboard/index.html, cm/dashboard/app.js, cm/dashboard/publish.json]
+    ref: self
+    branch: claude/project-thread-if5xav
+    status: 승인 대기
+    cr: CR-003
+    verification: 자체 점검
+  - id: CM-CMS-005
+    name: 대시보드 데이터 (build.py 생성물)
+    system: 공통
+    category: 형상관리
+    version: v1
+    paths: [cm/out]
+    ref: self
+    branch: claude/project-thread-if5xav
+    status: 승인 대기
+    cr: CR-003
+    verification: 해당 없음
+
+baselines:
+  - id: BL-0
+    name: 개념 기준선 (0차 사이징·시뮬레이터·엔진 0차 검토)
+    ref: b8e182e
+    date: 2026-12-17
+    status: 동결 제안
+    includes: [DR-DES-001, DR-ANA-001, DR-ANA-002, DR-ANA-003, DR-ANA-004, DR-DAT-001, DR-DAT-002, EN-DES-001, EN-DES-002]
+    note: main 의 현재 상태. YK 승인 시 git 태그 bl-0 을 단다
+  - id: BL-1
+    name: 설계 v1 기준선 (MTOW 50.6 kg, 엔진 가정 1 검증, 형상관리 도입)
+    ref: null
+    date: null
+    status: 후보
+    includes_cr: [CR-001, CR-002, CR-003]
+    note: 세 CR 이 머지되면 그 머지 커밋으로 동결 여부를 정한다
+
+change_requests:
+  - id: CR-001
+    title: 삭마 라이너 1D 솔버로 엔진 가정 1 검증
+    system: 엔진
+    pr: 1
+    branch: claude/project-thread-fbks9r
+    commits: [dcc2406]
+    opened: 2026-12-19
+    status: 검토 대기
+    affects: [EN-ANA-001, EN-DAT-001, EN-DES-002]
+    effect: v0 탄화 깊이 식은 2~3배 보수적. 그러나 바깥면 150 C 기준 벽 두께는 v0 의 1.7~2.4배 필요
+  - id: CR-002
+    title: 드론 엔지니어링 설계 v1 (질량·구조·전원·재검증)
+    system: 드론
+    pr: 2
+    branch: claude/project-thread-f19w09
+    commits: [5dfed1b, 83fb3fb, 137447d, d18d1ac, c04eb2b]
+    opened: 2026-12-19
+    status: 검토 대기
+    affects: [DR-DES-002, DR-DES-003, DR-DES-004, DR-DES-005, DR-GEO-001, DR-GEO-002, DR-GEO-003, DR-ANA-005, DR-DAT-003, DR-DAT-004]
+    effect: 화물 10 kg 유지 시 MTOW 35 → 50.6 kg, 배터리 9 → 16.8 kg, 날개 1.0 → 1.45 m2
+  - id: CR-003
+    title: 형상관리 체계와 설계 대시보드 도입
+    system: 공통
+    pr: 3
+    branch: claude/project-thread-if5xav
+    commits: []
+    opened: 2026-12-19
+    status: 검토 대기
+    affects: [CM-CMS-001, CM-CMS-002, CM-CMS-003, CM-CMS-004, CM-CMS-005]
+    effect: 레지스트리를 단일 출처로 두고 대시보드가 그것을 읽음
+
+tasks:
+  - id: T-01
+    system: 드론
+    title: 드론 설계 v1 (질량·구조·전원·시뮬 재검증)
+    status: 완료
+    cr: CR-002
+    result: 세 임무 완주, 운용 한계 측풍 4 m/s
+  - id: T-02
+    system: 엔진
+    title: 엔진 가정 1 검증 (삭마 라이너 열전도·열분해)
+    status: 완료
+    cr: CR-001
+    result: 탄화 깊이는 안전, 바깥면 온도 기준 두께 부족
+  - id: T-03
+    system: 공통
+    title: 형상관리 체계와 설계 대시보드
+    status: 진행 중
+    cr: CR-003
+    result: 레지스트리·규칙·대시보드 초판
+  - id: T-04
+    system: 드론
+    title: 측풍 호버 롤 권한 확보 (슬레이트 좌우 편향 또는 날개 노즐 확대 비교)
+    status: 미착수
+    result: 설계 v1 남은 과제 1순위
+  - id: T-05
+    system: 엔진
+    title: 엔진 가정 2 검증 (회전 원판 축대칭 응력)
+    status: 미착수
+    result: findings.md 다음 후보
+  - id: T-06
+    system: 엔진
+    title: 탄화층 산화·실리카 용융 후퇴 검증
+    status: 미착수
+    result: 삭마 결론이 깨질 수 있는 첫 조건
+  - id: T-07
+    system: 드론
+    title: 팬 깃·허브·링 프레임 FEA와 회전 시험 계획
+    status: 미착수
+    result: 구조 검토가 보·링 이론 수준
+  - id: T-08
+    system: 드론
+    title: SOC별 출력 한계 모델과 무거운 기체용 제어기 재튜닝
+    status: 미착수
+    result: 남은 과제 3·5번
+  - id: T-09
+    system: 공통
+    title: CAD 형상 모델 도입 여부
+    status: 결정 대기
+    result: 현재 형상은 배치 좌표와 치수표로만 관리됨
+
+# 판정: 확인 / 수정 / 반증 / 부분 확인 / 미검증
+assumptions:
+  - id: A-D01
+    system: 드론
+    item: 최대이륙중량
+    assumed: 35 kg
+    result: 50.6 kg (화물 10 kg 유지)
+    verdict: 반증
+    by: DR-DES-003
+  - id: A-D02
+    system: 드론
+    item: 관성 Ixx / Iyy / Izz
+    assumed: 3.0 / 3.5 / 6.0 kg·m2
+    result: 9.7 / 3.2 / 11.8 kg·m2
+    verdict: 수정
+    by: DR-DES-003
+  - id: A-D03
+    system: 드론
+    item: 상면 흡입 작용점 높이 (CG 위)
+    assumed: 0.15 m
+    result: 1차 배치 0.29 m 발산 → 0.19 m 로 재배치
+    verdict: 수정
+    by: DR-ANA-005
+  - id: A-D04
+    system: 드론
+    item: 날개 내부 덕트 단면
+    assumed: 0.020 m2
+    result: 날개 박스 0.0094 m2 뿐 → 날개 아래 관로, CD0 +0.004
+    verdict: 반증
+    by: DR-DES-004
+  - id: A-D05
+    system: 드론
+    item: 배터리 팩
+    assumed: 9 kg, 200 Wh/kg
+    result: 16.8 kg, 185 Wh/kg (24S8P, 착륙 직전 출력 조건)
+    verdict: 반증
+    by: DR-DES-005
+  - id: A-D06
+    system: 드론
+    item: 착륙장치 정적 처짐
+    assumed: 20 mm
+    result: 판 스프링 설계 21 mm
+    verdict: 확인
+    by: DR-DES-004
+  - id: A-D07
+    system: 드론
+    item: 날개 면적
+    assumed: 1.0 m2
+    result: 1.45 m2 (실속 20 m/s 유지)
+    verdict: 수정
+    by: DR-ANA-005
+  - id: A-E01
+    system: 엔진
+    item: 가정 1 · 삭마재 유효 흡열 (탄화 깊이 식)
+    assumed: 1.8 MJ/kg, 일정 속도
+    result: 깊이는 2~3배 보수적. 두께 기준(탄화 + 2 mm)은 바깥면 470~530 C 로 부족
+    verdict: 부분 확인
+    by: EN-ANA-001
+  - id: A-E02
+    system: 엔진
+    item: 가정 2 · 원판 응력계수 K 와 시편 강도 적용
+    assumed: K = 0.5, 사출 시편 강도
+    result: 회전 원판 응력 솔버 미착수
+    verdict: 미검증
+    by: null
+  - id: A-E03
+    system: 엔진
+    item: 가정 3 · 펄스제트 크기와 내부 열전달계수
+    assumed: 추력/단면적 20 kPa
+    result: 미착수
+    verdict: 미검증
+    by: null
+  - id: A-E04
+    system: 엔진
+    item: 가정 4 · 부품 질량 배분, 모터·배터리 비출력
+    assumed: 4 kW/kg, 3 kW/kg·150 Wh/kg
+    result: 미착수
+    verdict: 미검증
+    by: null
+  - id: A-E05
+    system: 엔진
+    item: 솔버 입력 · 탄화층 열전도도와 열분해 온도
+    assumed: 탄화층 k 0.90 W/mK, TGA 피크 550 C
+    result: 깊이 민감도 ±25 %, -40~+60 %. 재료 시험값 필요
+    verdict: 미검증
+    by: EN-ANA-001

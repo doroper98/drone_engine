@@ -1,0 +1,11 @@
+[
+ {
+  "generated_at": "2026-12-19T13:15:56+00:00",
+  "head": "3304d41",
+  "registry_sha256": "6b981b3a1dd3",
+  "rules": "CM-1",
+  "datasets": "ci 26 · changes 3 · baselines 2 · tasks 9 · assumptions 12 · design_compare 20 · missions 9 · envelope 36 · mass_items 30 · abl_thickness 4 · abl_sensitivity 36 · abl_front 16 · kpi 5 · geometry 23 · issues 1",
+  "errors": 0,
+  "warnings": 0
+ }
+]

@@ -1,0 +1,162 @@
+[
+ {
+  "group": "입력",
+  "param": "질량 [kg]",
+  "v0": "35.0",
+  "v1_6p": "45.1",
+  "v1_8p": "50.6",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "입력",
+  "param": "Ixx / Iyy / Izz",
+  "v0": "3.0 / 3.5 / 6.0",
+  "v1_6p": "8.2 / 3.1 / 10.3",
+  "v1_8p": "9.7 / 3.2 / 11.8",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "입력",
+  "param": "팬 로터 관성",
+  "v0": "0.032",
+  "v1_6p": "0.043",
+  "v1_8p": "0.043",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "입력",
+  "param": "하부 출구 z (CG 아래)",
+  "v0": "0.08 m",
+  "v1_6p": "0.11 m",
+  "v1_8p": "0.11 m",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "입력",
+  "param": "상면 흡입 z (CG 위)",
+  "v0": "0.15 m",
+  "v1_6p": "0.19 m",
+  "v1_8p": "0.19 m",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "입력",
+  "param": "CD0",
+  "v0": "0.040",
+  "v1_6p": "0.044",
+  "v1_8p": "0.044",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "입력",
+  "param": "날개 S / b",
+  "v0": "1.00 m2 / 2.80 m",
+  "v1_6p": "1.29 m2 / 3.18 m",
+  "v1_8p": "1.45 m2 / 3.37 m",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "입력",
+  "param": "실속 속도",
+  "v0": "20.0 m/s",
+  "v1_6p": "20.0 m/s",
+  "v1_8p": "20.0 m/s",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "입력",
+  "param": "P_max 축",
+  "v0": "13.0 kW",
+  "v1_6p": "14.3 kW",
+  "v1_8p": "19.1 kW",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "입력",
+  "param": "팩 에너지",
+  "v0": "1800 Wh",
+  "v1_6p": "2333 Wh",
+  "v1_8p": "3110 Wh",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "트림",
+  "param": "호버 전기 [kW]",
+  "v0": "8.6",
+  "v1_6p": "12.6",
+  "v1_8p": "15.0",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "트림",
+  "param": "가용 T/W (P_max 기준)",
+  "v0": "1.42",
+  "v1_6p": "1.17",
+  "v1_8p": "1.27",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "트림",
+  "param": "날개 노즐 롤 권한 [N·m]",
+  "v0": "±13.7",
+  "v1_6p": "±17.6",
+  "v1_8p": "±19.8",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "트림",
+  "param": "측풍 8 m/s 흡입 항력 롤 모멘트 [N·m]",
+  "v0": "13.3",
+  "v1_6p": "19.0",
+  "v1_8p": "20.8",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "트림",
+  "param": "후미 노즐 피치 권한 [N·m]",
+  "v0": "-30 ~ +22",
+  "v1_6p": "-40 ~ +27",
+  "v1_8p": "-44 ~ +31",
+  "src": "design/revalidation.md"
+ },
+ {
+  "group": "전원",
+  "param": "호버 [kW]",
+  "v0": "",
+  "v1_6p": "12.7",
+  "v1_8p": "15.1",
+  "src": "design/powertrain.md"
+ },
+ {
+  "group": "전원",
+  "param": "순항 [kW]",
+  "v0": "",
+  "v1_6p": "3.14",
+  "v1_8p": "3.59",
+  "src": "design/powertrain.md"
+ },
+ {
+  "group": "전원",
+  "param": "착륙 직전 T/W (신품 / 노화)",
+  "v0": "",
+  "v1_6p": "1.17 / 0.98",
+  "v1_8p": "1.27 / 1.06",
+  "src": "design/powertrain.md"
+ },
+ {
+  "group": "전원",
+  "param": "항속 [분 / km]",
+  "v0": "",
+  "v1_6p": "26 / 44",
+  "v1_8p": "31 / 53",
+  "src": "design/powertrain.md"
+ },
+ {
+  "group": "전원",
+  "param": "호버 셀 전류 [A]",
+  "v0": "",
+  "v1_6p": "28",
+  "v1_8p": "24",
+  "src": "design/powertrain.md"
+ }
+]
