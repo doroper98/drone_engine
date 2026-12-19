@@ -1,0 +1,21 @@
+{
+ "artifact": {"slug": "d0ccd559-87ca-4a07-9e64-0712c2c7dac3", "url": "https://claude.ai/artifact/SnSoABoL3QjSBHfVa8oJzv", "type": "Data"},
+ "how": "python cm/build.py 로 cm/out/*.json 을 만들고, 바뀐 파일을 대시보드에 다시 올린 뒤 각 데이터셋의 url·updated 를 고친다. 페이지는 files/index.html 과 files/app.js.",
+ "datasets": {
+  "kpi": {"file": "kpi.json", "title": "설계 v1 머리 지표", "description": "MTOW·전력·항속·측풍 한계. 부품 목록, 전원 설계 표, 바람 한계표에서 뽑은 값"},
+  "manifest": {"file": "manifest.json", "title": "생성 정보", "description": "build.py 생성 시각, 기준 커밋, 레지스트리 해시, 점검 오류 수"},
+  "tasks": {"file": "tasks.json", "title": "작업 목록", "description": "레지스트리 tasks"},
+  "assumptions": {"file": "assumptions.json", "title": "가정 검증 현황", "description": "레지스트리 assumptions. 초기 가정값과 후속 판정"},
+  "design_compare": {"file": "design_compare.json", "title": "설계 버전 비교", "description": "design/revalidation.md 와 design/powertrain.md 의 표 (PR #2 c04eb2b)"},
+  "mass_items": {"file": "mass_items.json", "title": "부품 배치·질량 목록", "description": "design/out/mass_items.csv (PR #2 c04eb2b)"},
+  "geometry": {"file": "geometry.json", "title": "배치 기준값", "description": "design/geometry.py 를 그 커밋에서 실행한 값, 날개는 현재 MTOW 로 맞춤"},
+  "missions": {"file": "missions.json", "title": "임무 시뮬레이션 결과", "description": "results/design_v1/missions.csv (PR #2 c04eb2b)"},
+  "envelope": {"file": "envelope.json", "title": "호버 바람 한계", "description": "results/design_v1/envelope.csv (PR #2 c04eb2b)"},
+  "abl_thickness": {"file": "abl_thickness.json", "title": "삭마 라이너 필요 두께", "description": "plastic_jet/results_ablation 의 thickness_required·v0_thickness (PR #1 dcc2406)"},
+  "abl_sensitivity": {"file": "abl_sensitivity.json", "title": "탄화 깊이 민감도", "description": "plastic_jet/results_ablation/sensitivity.csv (PR #1 dcc2406)"},
+  "ci": {"file": "ci.json", "title": "구성 항목 레지스트리", "description": "레지스트리 configuration_items 와 파일 크기·점검 결과"},
+  "baselines": {"file": "baselines.json", "title": "기준선", "description": "레지스트리 baselines"},
+  "changes": {"file": "changes.json", "title": "변경 요청", "description": "레지스트리 change_requests"},
+  "issues": {"file": "issues.json", "title": "레지스트리 점검 결과", "description": "build.py 의 경로·미등록 변경·참조 점검"}
+ }
+}

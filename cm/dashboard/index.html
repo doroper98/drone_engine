@@ -1,0 +1,325 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.dz { --dz-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace; font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1180px; margin: 0 auto; }
+.dz * { box-sizing: border-box; }
+.dz-mono { font-family: var(--dz-mono); font-size: 0.86em; letter-spacing: 0.01em; }
+.dz-muted { color: var(--color-fg-muted); }
+
+/* 표제란: 도면 한 장의 머리 */
+.dz-sheet { border: 1.5px solid var(--color-fg); border-radius: 2px; position: relative; overflow: hidden;
+  background-image: linear-gradient(var(--color-border-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-line) 1px, transparent 1px);
+  background-size: 22px 22px; background-position: -1px -1px; }
+.dz-sheet::after { content: ""; position: absolute; inset: 5px; border: 1px solid var(--color-border-line); pointer-events: none; }
+.dz-sheet-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--cds-gap-lg); padding: 26px 26px 18px; background: color-mix(in srgb, var(--color-bg) 82%, transparent); }
+.dz-kicker { font-family: var(--dz-mono); font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: 0.14em; color: var(--color-fg-muted); }
+.dz-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(28px, 5vw, 44px); line-height: 1.05; margin: 8px 0 10px; letter-spacing: -0.01em; }
+.dz-lede { font-size: var(--cds-font-size-heading); line-height: 1.5; margin: 0; max-width: 62ch; }
+.dz-lede b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; border-bottom: 2px solid currentColor; }
+.dz-stamp { align-self: start; border: 2px solid var(--color-fg); padding: 8px 12px; text-align: center; transform: rotate(-3deg); font-family: var(--dz-mono); font-size: var(--cds-font-size-caption); letter-spacing: 0.08em; background: var(--color-bg); }
+.dz-stamp strong { display: block; font-size: 18px; letter-spacing: 0.04em; }
+.dz-tb { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1.5px solid var(--color-fg); background: var(--color-bg); }
+.dz-tb > div { padding: 8px 14px 10px; border-right: 1px solid var(--color-border-line); border-bottom: 1px solid var(--color-border-line); min-width: 0; }
+.dz-tb dt { font-size: 10.5px; color: var(--color-fg-muted); letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--dz-mono); }
+.dz-tb dd { margin: 3px 0 0; font-family: var(--dz-mono); font-size: 13px; overflow-wrap: anywhere; }
+
+/* 목차 */
+.dz-nav { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; margin-top: 14px; background: var(--color-bg); border-bottom: 1px solid var(--color-border-line); scrollbar-width: none; }
+.dz-nav a { flex: none; text-decoration: none; color: var(--color-fg); border: 1px solid var(--color-border-line); padding: 5px 12px 6px; border-radius: 999px; font-size: var(--cds-font-size-caption); }
+.dz-nav a span { font-family: var(--dz-mono); color: var(--color-fg-muted); margin-right: 6px; }
+.dz-nav a:hover, .dz-nav a:focus-visible { border-color: var(--color-fg); outline: none; }
+
+/* 머리 지표 */
+.dz-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; margin: 18px 0 6px; border-top: 1px solid var(--color-fg); }
+.dz-kpi { padding: 14px 16px 16px 0; border-bottom: 1px solid var(--color-border-line); min-width: 0; }
+.dz-kpi + .dz-kpi { padding-left: 16px; border-left: 1px solid var(--color-border-line); }
+.dz-kpi-l { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.dz-kpi-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 34px; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.dz-kpi-v small { font-family: var(--font-anthropic-sans); font-size: 14px; color: var(--color-fg-muted); margin-left: 3px; }
+.dz-kpi-s { font-family: var(--dz-mono); font-size: 11px; color: var(--color-fg-muted); margin-top: 6px; }
+
+/* 절 */
+.dz-sec { margin-top: 46px; scroll-margin-top: 60px; }
+.dz-sec-h { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; border-bottom: 1.5px solid var(--color-fg); padding-bottom: 8px; margin-bottom: 18px; }
+.dz-sec-n { font-family: var(--font-anthropic-serif); font-size: 40px; line-height: 0.9; }
+.dz-sec-h h2 { margin: 0; font-size: var(--cds-font-size-title); font-weight: var(--cds-font-weight-medium); }
+.dz-sec-h p { margin: 4px 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+.dz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--cds-gap-lg); }
+.dz-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; position: relative; }
+.dz-card h3 { margin: 0 0 4px; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.dz-card .dz-sub { margin: 0 0 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.dz-wide { grid-column: 1 / -1; }
+
+/* 칩 */
+.dz-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; padding: 1px 8px 2px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; line-height: 1.5; }
+.dz-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.dz-ok { color: var(--color-ok); } .dz-warn { color: var(--color-warn); } .dz-bad { color: var(--color-bad); } .dz-mut { color: var(--color-fg-muted); }
+.dz-id { font-family: var(--dz-mono); font-size: 12px; padding: 1px 6px; border: 1px solid var(--color-border-line); border-radius: 3px; white-space: nowrap; background: var(--color-bg); }
+
+/* 진행 */
+.dz-tasks { list-style: none; margin: 0; padding: 0; }
+.dz-tasks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--color-border-line); }
+.dz-tasks li:last-child { border-bottom: 0; }
+.dz-tick { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; margin-top: 2px; display: grid; place-items: center; font-size: 11px; }
+.dz-task-t { font-size: var(--cds-font-size-body); line-height: 1.45; }
+.dz-task-m { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.dz-tally { display: flex; height: 12px; border-radius: 2px; overflow: hidden; margin: 6px 0 10px; gap: 2px; }
+.dz-tally > div { min-width: 4px; }
+.dz-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--cds-font-size-caption); }
+.dz-legend span b { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); margin-left: 4px; }
+
+/* 표 */
+.dz-tw { overflow-x: auto; margin: 0 -2px; }
+.dz-t { border-collapse: collapse; width: 100%; font-size: 13px; }
+.dz-t th { text-align: left; font-weight: var(--cds-font-weight-medium); font-size: 11.5px; color: var(--color-fg-muted); border-bottom: 1px solid var(--color-fg); padding: 6px 10px 6px 0; white-space: nowrap; }
+.dz-t td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--color-border-line); vertical-align: top; line-height: 1.45; }
+.dz-t td.dz-n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dz-t tr.dz-grp td { padding-top: 14px; font-family: var(--dz-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--color-fg-muted); border-bottom: 1px dashed var(--color-border-line); }
+.dz-t td.dz-hl { font-weight: var(--cds-font-weight-medium); }
+
+/* 토글 */
+.dz-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 6px; overflow: hidden; margin-bottom: 12px; flex-wrap: wrap; }
+.dz-seg button { font: inherit; font-size: var(--cds-font-size-caption); background: none; border: 0; padding: 5px 11px; color: var(--color-fg-muted); cursor: pointer; border-right: 1px solid var(--color-border-line); }
+.dz-seg button:last-child { border-right: 0; }
+.dz-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+.dz-seg button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+
+/* 차트 */
+.dz-chart { position: relative; min-height: 220px; }
+.dz-chart svg { display: block; overflow: visible; }
+.dz-chart text { font-family: var(--font-anthropic-sans); }
+.dz-axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.dz-axis path, .dz-axis line { stroke: var(--cds-chart-axis); }
+.dz-gridl line { stroke: var(--cds-chart-grid); }
+.dz-tip { position: absolute; pointer-events: none; z-index: 4; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 7px 10px; font-size: 12px; line-height: 1.45; max-width: 260px; }
+.dz-tip b { font-weight: var(--cds-font-weight-medium); }
+.dz-tip span { color: var(--cds-text-secondary); }
+.dz-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 10px 0 0; line-height: 1.5; }
+
+/* 형상: CR 흐름 */
+.dz-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; counter-reset: cr; }
+.dz-node { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 12px 14px; background: var(--color-bg); position: relative; min-width: 0; }
+.dz-node.dz-bl { border: 1.5px solid var(--color-fg); }
+.dz-node-h { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.dz-node-t { margin: 8px 0 6px; font-size: var(--cds-font-size-body); line-height: 1.4; font-weight: var(--cds-font-weight-medium); }
+.dz-node-e { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.dz-node-m { margin-top: 8px; font-family: var(--dz-mono); font-size: 11px; color: var(--color-fg-muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.dz-node a { color: inherit; }
+.dz-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.dz-filters button { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: none; color: var(--color-fg); padding: 3px 10px; border-radius: 999px; cursor: pointer; }
+.dz-filters button[aria-pressed="true"] { border-color: var(--color-fg); background: var(--color-fg); color: var(--color-bg); }
+.dz-filters button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.dz-issues { list-style: none; margin: 0; padding: 0; font-size: var(--cds-font-size-caption); }
+.dz-issues li { padding: 6px 0; border-bottom: 1px dashed var(--color-border-line); display: flex; gap: 8px; align-items: baseline; }
+
+/* 데이터 카드 */
+.dz-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.dz-file { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 12px 14px 14px; background: var(--color-panel); min-width: 0; border-top: 3px solid var(--color-fg); }
+.dz-file-n { font-size: var(--cds-font-size-body); margin: 8px 0; line-height: 1.4; }
+.dz-file-p { font-family: var(--dz-mono); font-size: 11px; color: var(--color-fg-muted); overflow-wrap: anywhere; line-height: 1.5; }
+.dz-file-s { display: flex; gap: 14px; margin-top: 10px; font-size: var(--cds-font-size-caption); }
+.dz-file-s b { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+
+.dz-rules { margin-top: 28px; border-top: 1px solid var(--color-border-line); padding-top: 12px; }
+.dz-rules summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.dz-rules ol { padding-left: 20px; line-height: 1.6; font-size: var(--cds-font-size-body); }
+.dz-rules li { margin: 6px 0; }
+.dz-foot { margin: 34px 0 8px; font-family: var(--dz-mono); font-size: 11px; color: var(--color-fg-muted); display: flex; gap: 14px; flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  .dz-sheet-top { grid-template-columns: 1fr; padding: 20px 18px 14px; }
+  .dz-stamp { justify-self: start; }
+  .dz-kpi + .dz-kpi { padding-left: 0; border-left: 0; }
+  .dz-kpi-v { font-size: 30px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dz-in { animation: dz-rise var(--cds-dur-slow) var(--cds-ease-out) both; }
+  @keyframes dz-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+@media print { .dz-nav { position: static; } }
+</style>
+
+<div class="dz" data-read lang="ko">
+
+<header class="dz-sheet" id="sheet">
+  <div class="dz-sheet-top">
+    <div>
+      <div class="dz-kicker">Design control sheet · doroper98/drone_engine</div>
+      <h1 class="dz-title">드론·엔진 설계 대시보드</h1>
+      <p class="dz-lede" id="lede">설계 v1 기준 최대이륙중량 <b data-draw="lede-mtow" data-source="kpi" data-field="value" data-where="key=mtow" class="dash-skeleton">—</b> kg, 호버 측풍 운용 한계 <b data-draw="lede-xwind" data-source="kpi" data-field="value" data-where="key=xwind" class="dash-skeleton">—</b> m/s입니다. 검토 대기 변경 요청은 <b data-draw="lede-cr" data-source="pending_cr" class="dash-skeleton">—</b>건, 레지스트리 점검 오류는 <b data-draw="lede-err" data-source="manifest" data-field="errors" data-row="0" class="dash-skeleton">—</b>건입니다.</p>
+    </div>
+    <div class="dz-stamp" id="stamp"><span>형상관리 규칙</span><strong data-draw="stamp" data-source="manifest" data-field="rules" data-row="0" class="dash-skeleton">—</strong><span>단일 출처</span></div>
+  </div>
+  <dl class="dz-tb" id="titleblock">
+    <div><dt>원본</dt><dd>cm/registry.yaml</dd></div>
+    <div><dt>레지스트리 SHA-256</dt><dd data-draw="tb-sha" data-source="manifest" data-field="registry_sha256" data-row="0" class="dash-skeleton">—</dd></div>
+    <div><dt>생성 기준 커밋</dt><dd data-draw="tb-head" data-source="manifest" data-field="head" data-row="0" class="dash-skeleton">—</dd></div>
+    <div><dt>생성 시각 (KST)</dt><dd data-draw="tb-at" data-source="manifest" data-field="generated_at" data-row="0" class="dash-skeleton">—</dd></div>
+    <div><dt>점검 주의</dt><dd><span data-draw="tb-warn" data-source="manifest" data-field="warnings" data-row="0" class="dash-skeleton">—</span>건</dd></div>
+  </dl>
+</header>
+
+<nav class="dz-nav" aria-label="절 이동">
+  <a href="#progress"><span>01</span>진행</a>
+  <a href="#design"><span>02</span>설계</a>
+  <a href="#analysis"><span>03</span>해석</a>
+  <a href="#data"><span>04</span>데이터</a>
+  <a href="#config"><span>05</span>형상</a>
+</nav>
+
+<section class="dz-kpis" id="kpis" data-embeddable aria-label="설계 v1 머리 지표">
+  <div class="dz-kpi"><div class="dz-kpi-l">최대이륙중량</div><div class="dz-kpi-v"><span data-draw="k-mtow" data-source="kpi" data-field="value" data-where="key=mtow" class="dash-skeleton">—</span><small>kg</small></div><div class="dz-kpi-s">부품 30개 합 · DR-GEO-002</div></div>
+  <div class="dz-kpi"><div class="dz-kpi-l">호버 전기 전력</div><div class="dz-kpi-v"><span data-draw="k-hover" data-source="kpi" data-field="value" data-where="key=hover" class="dash-skeleton">—</span><small>kW</small></div><div class="dz-kpi-s">설계점 트림 · DR-DES-005</div></div>
+  <div class="dz-kpi"><div class="dz-kpi-l">순항 전기 전력 (28 m/s)</div><div class="dz-kpi-v"><span data-draw="k-cruise" data-source="kpi" data-field="value" data-where="key=cruise" class="dash-skeleton">—</span><small>kW</small></div><div class="dz-kpi-s">설계점 트림 · DR-DES-005</div></div>
+  <div class="dz-kpi"><div class="dz-kpi-l">항속 (호버 120 s 후)</div><div class="dz-kpi-v"><span data-draw="k-range" data-source="kpi" data-field="value" data-where="key=range" class="dash-skeleton">—</span><small>km</small></div><div class="dz-kpi-s">예비 10 % 제외 · DR-DES-005</div></div>
+  <div class="dz-kpi"><div class="dz-kpi-l">호버 측풍 운용 한계</div><div class="dz-kpi-v"><span data-draw="k-xwind" data-source="kpi" data-field="value" data-where="key=xwind" class="dash-skeleton">—</span><small>m/s</small></div><div class="dz-kpi-s">풍향 정렬 시 '양호' · DR-DAT-003</div></div>
+</section>
+
+<!-- 01 진행 -->
+<section class="dz-sec" id="progress">
+  <div class="dz-sec-h"><div class="dz-sec-n">01</div><div><h2>진행상황</h2><p>작업과 가정 검증이 어디까지 왔는지</p></div></div>
+  <div class="dz-grid">
+    <div class="dz-card" id="tasks-card" data-embeddable>
+      <h3>작업</h3>
+      <p class="dz-sub">레지스트리의 작업 목록. 완료된 작업은 변경 요청(CR)이 승인돼야 기준선에 들어갑니다.</p>
+      <div class="dz-tally" data-draw="task-tally" data-source="task_tally" aria-hidden="true"></div>
+      <div class="dz-legend" data-draw="task-legend" data-source="task_tally"></div>
+      <ul class="dz-tasks" data-draw="tasks" data-source="tasks"></ul>
+    </div>
+    <div class="dz-card" id="assume-card" data-embeddable>
+      <h3>가정 검증</h3>
+      <p class="dz-sub">초기 가정값이 후속 설계·해석에서 어떻게 판정됐는지. 반증은 가정이 틀렸다는 뜻이고 설계가 그에 맞춰 바뀌었습니다.</p>
+      <div class="dz-tally" data-draw="verdict-tally" data-source="verdict_tally" aria-hidden="true"></div>
+      <div class="dz-legend" data-draw="verdict-legend" data-source="verdict_tally"></div>
+      <div class="dz-tw" style="margin-top:12px">
+        <table class="dz-t" data-source="assumptions" data-row-key="id">
+          <thead><tr><th data-field="id">ID</th><th data-field="item">가정</th><th data-field="assumed">가정값</th><th data-field="result">결과</th><th data-field="verdict">판정</th></tr></thead>
+          <tbody data-draw="assumptions"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 설계 -->
+<section class="dz-sec" id="design">
+  <div class="dz-sec-h"><div class="dz-sec-n">02</div><div><h2>설계</h2><p>버전별 주요 제원과 질량 구성</p></div></div>
+  <div class="dz-grid">
+    <div class="dz-card dz-wide" id="compare-card" data-embeddable>
+      <h3>설계 버전 비교</h3>
+      <p class="dz-sub">v0는 35 kg 가정, v1-6P는 중간안, v1-8P가 현재 설계안입니다. 값은 재검증·전원 문서의 표에서 그대로 옮겼습니다.</p>
+      <div class="dz-tw">
+        <table class="dz-t" data-source="design_compare" data-row-key="param">
+          <thead><tr><th data-field="param">항목</th><th data-field="v0">v0 (35 kg 가정)</th><th data-field="v1_6p">v1-6P (45.1 kg)</th><th data-field="v1_8p">v1-8P (50.6 kg) · 현재</th></tr></thead>
+          <tbody data-draw="compare"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="dz-card dz-wide" id="mass-card" data-embeddable>
+      <h3>질량 구성 (v1-8P)</h3>
+      <p class="dz-sub">그룹별 합계. 배터리가 3분의 1을 차지하는 것은 착륙 직전 출력 조건 때문입니다.</p>
+      <div class="dz-chart" style="min-height:120px" data-draw="mass-bar" data-source="mass_by_group" role="img" aria-label="질량 그룹별 비율 막대"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 해석 -->
+<section class="dz-sec" id="analysis">
+  <div class="dz-sec-h"><div class="dz-sec-n">03</div><div><h2>해석</h2><p>비행 시뮬레이션, 호버 바람 한계, 삭마 라이너 열해석</p></div></div>
+  <div class="dz-grid">
+    <div class="dz-card" id="missions-card" data-embeddable>
+      <h3>임무 시뮬레이션 (세 임무 모두 완주)</h3>
+      <p class="dz-sub">같은 임무를 세 설계안으로 비행한 결과. 지표를 바꿔 볼 수 있습니다.</p>
+      <div class="dz-seg" role="group" aria-label="임무 지표">
+        <button type="button" data-metric="E_Wh" aria-pressed="true">소비 에너지</button>
+        <button type="button" data-metric="P_peak" aria-pressed="false">최대 축동력</button>
+        <button type="button" data-metric="unmet_roll_t" aria-pressed="false">롤 권한 부족 시간</button>
+      </div>
+      <div class="dz-chart" data-draw="missions" data-source="missions" role="img" aria-label="시나리오별 설계안 임무 지표 막대그래프"></div>
+    </div>
+    <div class="dz-card" id="envelope-card" data-embeddable>
+      <h3>호버 바람 한계</h3>
+      <p class="dz-sub">이륙 → 10 m 호버 10 s → 착륙. 양호는 위치 이탈 2 m 미만, 권한 부족 1 s 미만입니다. 칸의 숫자는 최대 위치 이탈 [m].</p>
+      <div class="dz-seg" role="group" aria-label="설계안">
+        <button type="button" data-variant="기존 (35 kg 가정)" aria-pressed="false">v0</button>
+        <button type="button" data-variant="v1-6P (45.1 kg)" aria-pressed="false">v1-6P</button>
+        <button type="button" data-variant="v1-8P (50.6 kg)" aria-pressed="true">v1-8P</button>
+      </div>
+      <div class="dz-chart" data-draw="envelope" data-source="envelope" role="img" aria-label="바람 조건과 풍속별 호버 판정 격자"></div>
+    </div>
+    <div class="dz-card" id="ablation-card" data-embeddable>
+      <h3>삭마 라이너 두께: v0 식 대비 필요 두께</h3>
+      <p class="dz-sub">바깥면 150 °C [가정] 이하를 120 s 유지하는 벽 두께. 연소기 라이너만 v0가 더 두껍고, 나머지 세 부위는 1.7~2.5배가 필요합니다.</p>
+      <div class="dz-chart" data-draw="ablation" data-source="abl_thickness" role="img" aria-label="부위별 v0 두께와 필요 두께 비교"></div>
+    </div>
+    <div class="dz-card" id="sens-card" data-embeddable>
+      <h3>탄화 깊이 민감도 (120 s)</h3>
+      <p class="dz-sub">물성 가정을 하나씩 바꿨을 때 탄화 전선 깊이. 열분해 온도(TGA 피크)와 탄화층 열전도도가 가장 크게 움직입니다.</p>
+      <div class="dz-chart" data-draw="sens" data-source="abl_sensitivity" role="img" aria-label="물성 가정별 탄화 깊이 점도표"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 데이터 -->
+<section class="dz-sec" id="data">
+  <div class="dz-sec-h"><div class="dz-sec-n">04</div><div><h2>데이터</h2><p>결과 파일 묶음. 모두 커밋 단위로 고정돼 있습니다.</p></div></div>
+  <div class="dz-files" data-draw="files" data-source="ci"></div>
+</section>
+
+<!-- 05 형상 -->
+<section class="dz-sec" id="config">
+  <div class="dz-sec-h"><div class="dz-sec-n">05</div><div><h2>형상</h2><p>기체 배치, 구성 항목, 기준선과 변경 요청</p></div></div>
+  <div class="dz-grid">
+    <div class="dz-card dz-wide" id="layout-card" data-embeddable>
+      <h3>기체 배치 (v1, CAD 아님)</h3>
+      <p class="dz-sub">부품 30개의 질량 중심 위치. 원 크기는 질량에 비례합니다. 좌표 원점은 팬 축과 로터 면의 교점이고, x는 전방(오른쪽)입니다. 덕트·날개 윤곽은 배치 기준값에서 그렸습니다.</p>
+      <div class="dz-chart" style="min-height:420px" data-draw="layout" data-source="mass_items geometry cg" role="img" aria-label="부품 배치 평면도와 측면도"></div>
+    </div>
+    <div class="dz-card dz-wide" id="flow-card" data-embeddable>
+      <h3>기준선과 변경 요청</h3>
+      <p class="dz-sub">BL-0에 세 CR을 더하면 BL-1 후보가 됩니다. 승인은 채팅으로 하고, 승인된 CR만 머지합니다.</p>
+      <div class="dz-flow" data-draw="flow" data-source="baselines changes"></div>
+    </div>
+    <div class="dz-card dz-wide" id="ci-card" data-embeddable>
+      <h3>구성 항목 레지스트리</h3>
+      <p class="dz-sub">점검 열은 브랜치 끝의 파일이 등록된 커밋과 같은지를 봅니다. 다르면 레지스트리에 적지 않은 변경입니다.</p>
+      <div class="dz-filters" role="group" aria-label="분류">
+        <button type="button" data-cat="전체" aria-pressed="true">전체</button>
+        <button type="button" data-cat="설계" aria-pressed="false">설계</button>
+        <button type="button" data-cat="해석" aria-pressed="false">해석</button>
+        <button type="button" data-cat="데이터" aria-pressed="false">데이터</button>
+        <button type="button" data-cat="형상" aria-pressed="false">형상</button>
+        <button type="button" data-cat="형상관리" aria-pressed="false">형상관리</button>
+      </div>
+      <div class="dz-tw">
+        <table class="dz-t" data-source="ci" data-row-key="id">
+          <thead><tr><th data-field="id">ID</th><th data-field="name">이름</th><th data-field="version">버전</th><th data-field="status">상태</th><th data-field="verification">검증</th><th data-field="ref">커밋</th><th data-field="check">점검</th></tr></thead>
+          <tbody data-draw="ci"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="dz-card" id="issues-card">
+      <h3>레지스트리 점검 결과</h3>
+      <p class="dz-sub">경로 없음, 미등록 변경, 참조 오류를 찾습니다.</p>
+      <ul class="dz-issues" data-draw="issues" data-source="issues"></ul>
+    </div>
+  </div>
+
+  <details class="dz-rules" id="rules">
+    <summary>형상관리 규칙 CM-1 요약</summary>
+    <ol>
+      <li>원본은 저장소의 cm/registry.yaml 하나입니다. 이 화면의 숫자는 모두 그 파일이 가리키는 커밋의 파일에서 생성됩니다.</li>
+      <li>구성 항목 ID는 시스템(DR 드론, EN 엔진, CM 공통)-분류(DES 설계, ANA 해석, DAT 데이터, GEO 형상, CMS 형상관리)-번호입니다.</li>
+      <li>버전은 v주.부입니다. 설계 결정이 바뀌면 주 번호, 같은 결정 안의 보완이면 부 번호를 올립니다.</li>
+      <li>모든 변경은 CR 번호를 받아 브랜치와 드래프트 PR로 진행하고, 같은 PR에서 레지스트리를 고칩니다.</li>
+      <li>점검 스크립트의 오류가 0이어야 검토에 올립니다. 승인은 YK님이 채팅으로 하고, 승인된 CR만 머지합니다.</li>
+      <li>기준선 동결은 승인 후 git 태그 bl-N을 다는 것입니다. 동결된 항목을 바꾸려면 새 CR이 필요합니다.</li>
+    </ol>
+  </details>
+</section>
+
+<footer class="dz-foot" id="foot">
+  <span>생성: <span data-draw="foot-sets" data-source="manifest" data-field="datasets" data-row="0" class="dash-skeleton">—</span></span>
+</footer>
+</div>
+<script src="app.js"></script>
