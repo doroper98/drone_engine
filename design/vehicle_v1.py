@@ -16,7 +16,7 @@ from design import mass_budget as mb  # noqa: E402
 CELL = dict(name="Molicel P45B", Ah=4.5, V=3.6, Wh=16.2, m=0.070, I_cont=45.0, R_dc=0.015)
 N_SER = 24
 CELL_MASS_FRAC = 0.80        # 팩 질량 중 셀 비율 (BMS, 버스바, 케이스, 방열 패드, 난연 격벽)
-N_PAR_DEFAULT = 6            # 4단계 선택 (powertrain.md)
+N_PAR_DEFAULT = 8            # 4·5단계 선택 (powertrain.md, revalidation.md)
 DCD0_WING_DUCT = 0.004       # 3단계: 날개 아래 덕트 관로의 항력 증가
 
 

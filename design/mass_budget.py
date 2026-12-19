@@ -25,7 +25,7 @@ G = 9.81
 
 # ----------------------------------------------------------------- 기준값
 M_PAYLOAD = 10.0
-M_BATT = 12.6              # 4단계 결과: P45B 24S6P (144셀 10.1 kg / 셀 비율 0.80). 초안은 9.0 kg
+M_BATT = 16.8              # 4·5단계 결과: P45B 24S8P (192셀 13.4 kg / 셀 비율 0.80). 초안 9.0 kg, 1차 24S6P 12.6 kg
 MTOW_REF = 35.0            # 시뮬 P_max 13 kW 가 대응하는 질량
 P_SHAFT_PK_REF = 13000.0   # sizing 피크 축동력 (T/W 1.3)
 Q_PK_REF = 38.0            # 피크 토크 N·m (팁 90 m/s 설계점, sizing 2절)
@@ -39,6 +39,7 @@ AD_DUCTWORK = 0.8    # 내부 덕트 (얇은 CFRP/아라미드)
 AD_LOUVER_TOP = 1.2
 AD_LOUVER_BOT = 2.0  # 하부 슬레이트는 제트 전량과 편향 하중을 받는다
 
+KEEP_WING_LOADING = True  # 5단계: MTOW 가 늘면 날개 면적을 비례로 키워 실속 20 m/s 를 지킨다
 M_GEAR_REF = (1.56, 40.4) # 3단계 structures.py 결과: 판 스프링 4개 1.56 kg @ MTOW 40.4 kg. 착지 에너지 ∝ 질량으로 비례
 MOTOR_NM_PER_KG = 12.0   # 직결 아웃러너 토크 밀도. T-motor U15XXL: 61.7 N·m / 5.13 kg = 12.0 (사양표)
 ESC_KW_PER_KG = 21.0     # 피크 전력 기준, 방열판 포함 (B)
@@ -225,7 +226,9 @@ def solve(m_batt=None, m_payload=None):
     if m_payload is not None:
         M_PAYLOAD = m_payload
     mtow = MTOW_REF
-    for _ in range(30):
+    for _ in range(40):
+        if KEEP_WING_LOADING:
+            g.set_wing(mtow * G / g.WS_REF)
         items, P_pk, Q_pk = build(mtow)
         for it in items:
             if it.pos[0] is None:
@@ -235,7 +238,7 @@ def solve(m_batt=None, m_payload=None):
             break
         mtow = new
     x_b = place_battery(items)
-    return dict(items=items, mtow=mtow, P_pk=P_pk, Q_pk=Q_pk, x_batt=x_b)
+    return dict(items=items, mtow=mtow, P_pk=P_pk, Q_pk=Q_pk, x_batt=x_b, S=g.S_WING, b=g.B_WING)
 
 
 def report(res, path_md, path_csv):
@@ -316,6 +319,7 @@ def report(res, path_md, path_csv):
     for m_pl in (10.0, 8.0, 6.0):
         r = _quick(m_pl)
         L.append("- 화물 %.0f kg → MTOW %.1f kg" % (m_pl, r))
+    g.set_wing(res["S"])
     L.append("")
     L.append("기본값: 화물 10 kg를 유지하고 MTOW를 위 결과로 올린다. 구동계(4단계)와 재검증(5단계)은 이 질량으로 한다.\n")
     L.append("## 질량을 줄일 후보 (큰 순서)\n")
@@ -339,6 +343,7 @@ def _quick(m_payload):
 def vehicle_overrides(res, props):
     """시뮬 Vehicle 에 넣을 값."""
     cg = props["cg"]
+    g.set_wing(res["S"])
     m_rot, I_rot, _ = fan_rotor_mass()
     sim = lambda p: g.to_sim(p, cg)  # noqa: E731
     return dict(
@@ -347,7 +352,7 @@ def vehicle_overrides(res, props):
         r_exit=sim((0.0, 0.0, g.DUCT_Z_EXIT)), r_top=sim((0.0, 0.0, g.DUCT_Z_TOP)),
         r_front=sim((g.X_INTAKE, 0.0, -0.10)), r_tail=sim((g.X_TAIL_NOZZLE, 0.0, 0.0)),
         r_wl=sim((-0.30, -g.Y_WING_NOZZLE, -0.04)), r_wr=sim((-0.30, g.Y_WING_NOZZLE, -0.04)),
-        P_max=round(res["P_pk"], -1),
+        P_max=round(res["P_pk"], -1), S=round(g.S_WING, 3), b=round(g.B_WING, 3),
     )
 
 

@@ -29,7 +29,7 @@ R_AGE = 1.3              # 노화·저온 저항 증가
 OCV_END = 3.40           # 예비까지 쓴 착륙 직전 (SOC 약 15 %) 개방전압 (C)
 OCV_FULL = 4.00          # 이륙 직후 개방전압 (C)
 V_CUT = 2.80             # 피크 부하 중 셀 하한 (데이터시트 방전 종지 2.5 V보다 위)
-TW_END_MIN = 1.15        # 착륙 직전 최소 추력/중량. 목표는 1.3. 충분한지는 5단계 시뮬로 확인한다
+TW_END_MIN = 1.25        # 착륙 직전 최소 추력/중량. 초안 1.15 → 5단계 바람 시뮬에서 24S6P(1.17)가 출력 포화를 보여 1.25로 올림
 P_AVI = 60.0
 ETA_ESC = 0.97
 ETA_MOT = 0.92
@@ -143,8 +143,9 @@ def main():
              % (b["Wh_kg"], rows[0]["tw"]["end_bol"]))
     alt = next((r for r in rows if r["ok"] and r["n_par"] > b["n_par"]), None)
     if alt:
-        L.append("- 착륙 여유를 목표 1.3에 맞추려면 24S%dP(MTOW %.1f kg, 착륙 직전 T/W %.2f)가 필요하다. 5단계에서 두 팩을 모두 시뮬레이션해 비교한다."
+        L.append("- 여유를 더 원하면 24S%dP(MTOW %.1f kg, 착륙 직전 T/W %.2f)다. 질량 대비 이득이 작아 택하지 않았다."
                  % (alt["n_par"], alt["mtow"], alt["tw"]["end_bol"]))
+    L.append("- 기준 T/W %.2f는 5단계 결과로 정했다. 처음엔 1.15로 24S6P(T/W 1.17)를 골랐으나, 바람 속 호버 시뮬레이션에서 출력 한계에 1 s 이상 붙어 기준을 올렸다(revalidation.md)." % TW_END_MIN)
     L.append("- 시뮬레이터 축동력 한계 P_max는 모터 정격과 착륙 직전 배터리 한계 중 작은 값인 %.1f kW로 둔다(5단계)." % (b["P_max_sim"] / 1000))
     L.append("")
     L.append("## 셀\n")
